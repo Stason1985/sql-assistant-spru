@@ -1,6 +1,6 @@
 {
   "name": "sql-assistant-spru",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "SQL-ассистент: по схеме БД и вопросу строит read-only SELECT-запрос и объясняет план. Локально, без API.",
   "keywords": [
     "sql",
