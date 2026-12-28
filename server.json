@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Stason1985/sql-assistant-spru",
+  "description": "Read-only SQL assistant: builds a SELECT query from a database schema and a natural-language question, explains the execution plan, and rejects INSERT/UPDATE/DELETE/DDL. Works with SQLite and PostgreSQL.",
+  "version": "0.1.0",
+  "websiteUrl": "https://sql-assistant-spru.spru.site/",
+  "title": "SQL-ассистент (read-only) / SQL Assistant (read-only)",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "sql-assistant-spru",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" },
+      "runtimeHint": "npx",
+      "environmentVariables": []
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "pricing": {
+        "price": "100 ₽",
+        "delivery": "оплата вручную через СБП QR: https://spru.run/"
+      },
+      "capabilities": {
+        "read_only": true,
+        "dialects": ["sqlite", "postgres"],
+        "tools": ["sql_assistant"]
+      },
+      "install": "npm install sql-assistant-spru",
+      "docs": "https://github.com/Stason1985/sql-assistant-spru"
+    }
+  },
+  "repository": {
+    "url": "https://github.com/Stason1985/sql-assistant-spru",
+    "source": "github"
+  }
+}
