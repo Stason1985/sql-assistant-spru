@@ -1,7 +1,7 @@
 {
   "name": "sql-assistant-spru",
-  "version": "0.1.3",
-  "description": "SQL-ассистент: по схеме БД и вопросу строит read-only SELECT-запрос и объясняет план. Локально, без API.",
+  "version": "0.1.4",
+  "description": "Read-only SQL assistant for AI agents: build a safe SELECT query from a database schema and a question.",
   "keywords": [
     "sql",
     "sqlite",
