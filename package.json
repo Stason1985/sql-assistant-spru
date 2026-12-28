@@ -1,6 +1,6 @@
 {
   "name": "sql-assistant-spru",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "SQL-ассистент: по схеме БД и вопросу строит read-only SELECT-запрос и объясняет план. Локально, без API.",
   "keywords": ["sql", "sqlite", "postgres", "text-to-sql", "read-only", "mcp", "ai", "база данных"],
   "license": "MIT",
