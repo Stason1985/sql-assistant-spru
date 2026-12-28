@@ -10,7 +10,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "sql-assistant-spru",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "transport": {
         "type": "stdio"
       },
@@ -24,26 +24,6 @@
       "url": "https://spru-skills-mcp.spru.run/mcp/sql-assistant/mcp"
     }
   ],
-  "_meta": {
-    "io.modelcontextprotocol.registry/publisher-provided": {
-      "pricing": {
-        "price": "100 ₽",
-        "delivery": "оплата вручную через СБП QR: https://spru.run/"
-      },
-      "capabilities": {
-        "read_only": true,
-        "dialects": [
-          "sqlite",
-          "postgres"
-        ],
-        "tools": [
-          "sql_assistant"
-        ]
-      },
-      "install": "npm install sql-assistant-spru",
-      "docs": "https://github.com/Stason1985/sql-assistant-spru"
-    }
-  },
   "repository": {
     "url": "https://github.com/Stason1985/sql-assistant-spru",
     "source": "github"
