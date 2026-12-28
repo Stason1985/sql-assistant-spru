@@ -1,5 +1,23 @@
 # sql-assistant-spru — SQL-ассистент (read-only)
 
+<!-- skills.sh -->
+[![skills.sh](https://skills.sh/Stason1985/sql-assistant-spru)](https://skills.sh/Stason1985/sql-assistant-spru) · [каталог skills.sh](https://skills.sh/Stason1985/sql-assistant-spru) · [sql-assistant-spru на npm](https://www.npmjs.com/package/sql-assistant-spru)
+
+## Установка в ИИ-агента (skills.sh)
+
+```bash
+npx skills add Stason1985/sql-assistant-spru
+```
+
+Строит безопасный SELECT-запрос по схеме БД и вопросу на естественном языке. Установка скилла бесплатная.
+
+Тот же скилл как npm-пакет (npx, без установки в проект):
+
+```bash
+npx sql-assistant-spru --help
+```
+
+
 Из схемы базы данных (DDL, список таблиц или CSV) и вопроса на естественном языке —
 готовый **SELECT**-запрос и план его выполнения. Только чтение: `INSERT`, `UPDATE`,
 `DELETE` и DDL отклоняются с объяснением, почему запрос нельзя выполнить.

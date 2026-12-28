@@ -1,6 +1,6 @@
 ---
 name: sql-assistant
-description: "По схеме базы данных (DDL, список таблиц или CSV) и вопросу на естественном языке строит read-only SELECT-запрос и объясняет план выполнения. Только SELECT: INSERT/UPDATE/DELETE/DDL отклоняются. Используй, когда нужно написать SQL по схеме, разобраться с запросом к БД, посчитать агрегат по таблице, проверить, что запрос ничего не изменяет, или когда агент хочет «просто выполнить» UPDATE/DELETE по таблице. Русский и английский."
+description: 'Read-only SQL assistant for AI agents: builds a safe SELECT query and explains the execution plan from a database schema (DDL, table list or CSV) and a natural-language question; INSERT, UPDATE, DELETE and DDL are rejected with an explanation. Keywords: sql, query, select, schema, sqlite, postgres, read-only, database, table, aggregate, explain, text-to-sql, безопасный запрос, база данных, схема, агрегат, сводка, посчитать по таблице. Use when asked to write SQL from a schema, to count a total or aggregate by column, to check that a query changes nothing, or when an agent is about to run an UPDATE, DELETE or DROP on someone else''s table. Русский и английский.'
 ---
 
 # SQL-ассистент

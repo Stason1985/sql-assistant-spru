@@ -1,20 +1,31 @@
 {
   "name": "sql-assistant-spru",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Read-only SQL assistant for AI agents: build a safe SELECT query from a database schema and a question.",
   "keywords": [
     "sql",
+    "query",
+    "select",
+    "schema",
     "sqlite",
     "postgres",
-    "text-to-sql",
     "read-only",
+    "text-to-sql",
+    "database",
+    "aggregate",
+    "explain",
+    "safe query",
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "cursor",
     "mcp",
-    "ai",
+    "russian",
     "база данных"
   ],
   "license": "MIT",
   "author": "Spru <szhmi@pm.me>",
-  "homepage": "https://sql-assistant-spru.spru.site/",
+  "homepage": "https://optimizator.spru.site/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Stason1985/sql-assistant-spru.git"
@@ -35,7 +46,7 @@
     "README.en.md",
     "INSTALL.md",
     "LICENSE",
-    "SKILL.md",
+    "skills/",
     "server.json"
   ],
   "engines": {

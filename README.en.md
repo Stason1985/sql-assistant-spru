@@ -1,5 +1,23 @@
 # sql-assistant-spru — SQL Assistant (read-only)
 
+<!-- skills.sh -->
+[![skills.sh](https://skills.sh/Stason1985/sql-assistant-spru)](https://skills.sh/Stason1985/sql-assistant-spru) · [skills.sh listing](https://skills.sh/Stason1985/sql-assistant-spru) · [sql-assistant-spru on npm](https://www.npmjs.com/package/sql-assistant-spru)
+
+## Install into an AI agent (skills.sh)
+
+```bash
+npx skills add Stason1985/sql-assistant-spru
+```
+
+Строит безопасный SELECT-запрос по схеме БД и вопросу на естественном языке. Installing the skill is free.
+
+The same skill as an npm package (npx, nothing to install in your project):
+
+```bash
+npx sql-assistant-spru --help
+```
+
+
 Turns a database schema (DDL, table list, or CSV) plus a natural-language question into a
 ready-to-run **SELECT** query and its execution plan. Read-only by design: `INSERT`, `UPDATE`,
 `DELETE` and DDL are rejected with an explanation of why the query cannot be executed.

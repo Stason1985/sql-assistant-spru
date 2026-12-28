@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Stason1985/sql-assistant-spru",
   "description": "Read-only SQL assistant: turns a schema and a question into a safe SELECT query for any database.",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "websiteUrl": "https://github.com/Stason1985/sql-assistant-spru",
   "title": "SQL Assistant — read-only SELECT query builder",
   "packages": [
@@ -10,7 +10,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "sql-assistant-spru",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "transport": {
         "type": "stdio"
       },
