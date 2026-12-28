@@ -179,6 +179,10 @@ COL_WORDS = {
     "дата": "date",
     "день": "date",
     "сумма": "amount",
+    "чек": "amount",
+    "средний": "amount",
+    "средняя": "amount",
+    "среднего": "amount",
     "сумму": "amount",
     "цена": "price",
     "стоимость": "price",
@@ -189,6 +193,14 @@ COL_WORDS = {
     "имя": "name",
     "название": "name",
     "город": "city",
+    "города": "city",
+    "городов": "city",
+    "городу": "city",
+    "городам": "city",
+    "городах": "city",
+    "статусы": "status",
+    "категории": "category",
+    "клиентов": "clients",
     "категория": "category",
     "тип": "type",
     "email": "email",
@@ -295,12 +307,14 @@ def detect_intent(question: str) -> dict[str, Any]:
         "order": None,
         "limit": None,
         "distinct": False,
+        "group_candidates": [],
+        "numeric_where": [],
     }
     if _has_word(q, r"^(count|сколько|количество|число|cnt)$"):
         intent["agg"] = "COUNT"
-    if _has_word(q, r"^(sum|сумма|сумму|суммы|итого|всего|общая)$"):
+    if _has_word(q, r"^(sum|сумма|сумму|суммы|сумме|итого|всего|общая|общую|выручка|выручку|оборот)$"):
         intent["agg"] = "SUM"
-    if _has_word(q, r"^(avg|average|среднее|средняя|средню)$"):
+    if _has_word(q, r"^(avg|average|среднее|средняя|средню|средний|среднего|чек|средний чек)$"):
         intent["agg"] = "AVG"
     if _has_word(q, r"^(max|максимум|максимальная|максимальный|самый|самая)$"):
         intent["agg"] = "MAX"
@@ -308,7 +322,7 @@ def detect_intent(question: str) -> dict[str, Any]:
         intent["agg"] = "MIN"
     if _has_word(q, r"^distinct$") or "уникальн" in q:
         intent["distinct"] = True
-    m = re.search(r"\b(?:top|перв\w*|топ)\s*(\d+)", q)
+    m = re.search(r"\b(?:top|перв\w*|топ|лучш\w*)[\s\-–—]*(\d+)", q)
     if m:
         intent["limit"] = int(m.group(1))
         intent["agg"] = intent["agg"] or "COUNT"
@@ -316,19 +330,36 @@ def detect_intent(question: str) -> dict[str, Any]:
         for w in _tokens(question):
             c = COL_WORDS.get(w, w)
             if re.fullmatch(
-                r"(сумма|сумму|суммы|выручка|цена|цену|стоимость|количество|колво|шт|amount|price|cost|total|sum|qty|revenue)",
+                r"(сумма|сумму|суммы|выручка|цена|цену|стоимость|количество|колво|шт|чек|средний|средняя|среднего|amount|price|cost|total|sum|qty|revenue)",
                 c,
             ):
                 intent["agg_col"] = c
                 break
-    gm = re.search(r"(?:group\s+by\s+|по\s+|для\s+каждого\s+|в\s+разрезе\s+)([a-zа-яё_]+)", q)
-    if gm:
-        intent["group_by"] = gm.group(1)
+    # группировка: «по каждому городу», «в разрезе статуса», «group by city»
+    for pat in (r"group\s+by\s+([a-zа-яё_]+)",
+                r"для\s+каждого\s+([a-zа-яё_]+)",
+                r"по\s+каждому\s+([a-zа-яё_]+)",
+                r"по\s+каждой\s+([a-zа-яё_]+)",
+                r"по\s+каждого\s+([a-zа-яё_]+)",
+                r"в\s+разрезе\s+([a-zа-яё_]+)",
+                r"по\s+([a-zа-яё_]+)"):
+        gm = re.search(pat, q)
+        if gm:
+            intent.setdefault("group_candidates", []).append(gm.group(1))
+    # числовые условия без имени колонки: «где больше 100000»
+    for m in re.finditer(r"(?:где|where|у\s+которых|при)\s+(?:сумма|сумму|выручка|цена|стоимость|amount|price|cost|total|sum|qty)?\s*"
+                         r"(больше|меньше|не\s+меньше|не\s+больше|больше\s+или\s+равно|меньше\s+или\s+равно|>|>=|<|<=)\s*(\d+(?:\.\d+)?)",
+                         q):
+        op = m.group(1)
+        intent.setdefault("numeric_where", []).append((m.group(2), op))
     for m in re.finditer(
-        r"(?:где|where|у\s+которых|при)\s+([a-zа-яё_]+)\s*(=|>|<|>=|<=|не\s+равно\s*)?\s*([^\s,;а-яёa-z]+)?",
+        r"(?:где|where|у\s+которых|при)\s+([a-zа-яё_]+)\s*(не\s+равно|не\s+больше|не\s+меньше|больше\s+или\s+равно|меньше\s+или\s+равно|>=|<=|=|>|<)\s*([^\s,;а-яёa-z]+)?",
         q,
     ):
         intent["where"].append((m.group(1), m.group(2), m.group(3)))
+    for tok in _tokens(question):
+        if tok in ("города", "городов", "городу", "городам", "городах", "статусы", "категории"):
+            intent.setdefault("group_candidates", []).append(tok)
     for m in re.finditer(r"(?:в\s+|со\s+)?статус(?:е|ом|а)?\s+([a-zа-яё_0-9-]+)", q):
         intent["where"].append(("status", "=", m.group(1)))
     om = re.search(
@@ -357,6 +388,8 @@ def build_sql(question: str, ddl: str, dialect: str = "sqlite") -> dict[str, Any
     if not tables:
         raise Ambiguous("Не удалось разобрать схему: нет ни одной таблицы.")
     tname = find_table(question, tables)
+    if not tname and len(tables) == 1:
+        tname = next(iter(tables))
     if not tname:
         raise Ambiguous(
             "Не понял, к какой таблице относится вопрос. В схеме: %s. Уточните таблицу."
@@ -417,9 +450,17 @@ def build_sql(question: str, ddl: str, dialect: str = "sqlite") -> dict[str, Any
         elif op and val:
             where_parts.append("%s %s %s" % (c, op, val))
     group_by = None
-    if intent["group_by"]:
+    for cand in intent.get("group_candidates", []):
+        c = col_for(cand)
+        if c:
+            group_by = c
+            break
+    if group_by is None and intent.get("group_by"):
         group_by = col_for(intent["group_by"])
     order_sql = ""
+    if intent["limit"] and intent.get("agg") and not intent.get("order"):
+        alias = (intent.get("agg") or "COUNT").lower()
+        order_sql = " ORDER BY %s DESC" % alias
     if intent["order"]:
         oc = col_for(intent["order"][0])
         dir_ = "DESC" if (intent["order"][1] or "").startswith(("desc", "убыва")) else "ASC"
@@ -428,6 +469,21 @@ def build_sql(question: str, ddl: str, dialect: str = "sqlite") -> dict[str, Any
     limit_sql = ""
     if intent["limit"]:
         limit_sql = " LIMIT %d" % intent["limit"]
+
+    # числовые условия без имени колонки — применяем к агрегатной колонке
+    for val, op in intent.get("numeric_where", []):
+        target = agg_col or (intent.get("agg_col") and col_for(intent["agg_col"]))
+        if not target:
+            for c in cols:
+                if re.search(r"amount|price|cost|sum|total|qty|value", c):
+                    target = c
+                    break
+        if not target:
+            continue
+        sqlop = {">": ">", "<": "<", ">=": ">=", "<=": "<=",
+                 "больше": ">", "меньше": "<", "не меньше": ">=", "не больше": "<=",
+                 "больше или равно": ">=", "меньше или равно": "<="}.get(op, ">")
+        where_parts.append("%s %s %s" % (target, sqlop, val))
 
     parts = ["SELECT " + ", ".join(sel_cols), "FROM " + tname]
     if where_parts:

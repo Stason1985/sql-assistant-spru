@@ -1,8 +1,17 @@
 {
   "name": "sql-assistant-spru",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "SQL-ассистент: по схеме БД и вопросу строит read-only SELECT-запрос и объясняет план. Локально, без API.",
-  "keywords": ["sql", "sqlite", "postgres", "text-to-sql", "read-only", "mcp", "ai", "база данных"],
+  "keywords": [
+    "sql",
+    "sqlite",
+    "postgres",
+    "text-to-sql",
+    "read-only",
+    "mcp",
+    "ai",
+    "база данных"
+  ],
   "license": "MIT",
   "author": "Spru <szhmi@pm.me>",
   "homepage": "https://sql-assistant-spru.spru.site/",
@@ -10,15 +19,31 @@
     "type": "git",
     "url": "git+https://github.com/Stason1985/sql-assistant-spru.git"
   },
-  "bugs": { "url": "https://github.com/Stason1985/sql-assistant-spru/issues" },
+  "bugs": {
+    "url": "https://github.com/Stason1985/sql-assistant-spru/issues"
+  },
   "bin": {
     "sql-assistant": "bin/sql-assistant.js",
     "sql-assistant-spru": "bin/sql-assistant.js",
     "sql-assistant-spru-mcp": "bin/sql-assistant-mcp.js"
   },
-  "files": ["bin/", "files/", "examples/", "README.md", "README.en.md", "INSTALL.md", "LICENSE", "SKILL.md", "server.json"],
-  "engines": { "node": ">=22" },
+  "files": [
+    "bin/",
+    "files/",
+    "examples/",
+    "README.md",
+    "README.en.md",
+    "INSTALL.md",
+    "LICENSE",
+    "SKILL.md",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "mcpName": "io.github.Stason1985/sql-assistant-spru",
-  "scripts": { "test": "node bin/sql-assistant.js --check" },
+  "scripts": {
+    "test": "node bin/sql-assistant.js --check"
+  },
   "dependencies": {}
 }
